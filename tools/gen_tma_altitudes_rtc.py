@@ -97,7 +97,6 @@ def build_map(body: list[str]) -> str:
         "FOLDER:OTHER",
         "ASRDATA:RTC",
         "COLOR:WHITE",
-        "ACTIVE:0",
         "FONTSIZE:=:15",
     ]
     rows.extend(body)

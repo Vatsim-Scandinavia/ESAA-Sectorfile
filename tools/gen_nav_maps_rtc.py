@@ -191,6 +191,19 @@ def asr_fixes() -> list[str]:
     )
 
 
+def sct_fix_names(sct_text: str) -> set[str]:
+    m = re.search(r"\[FIXES\](.*?)(?=\n\[|\Z)", sct_text, re.S)
+    if not m:
+        return set()
+    out: set[str] = set()
+    for line in m.group(1).splitlines():
+        line = line.strip()
+        if not line or line.startswith(";"):
+            continue
+        out.add(line.split()[0])
+    return out
+
+
 def parse_sct_ndbs(sct_text: str) -> list[tuple[str, float, float]]:
     m = re.search(r"\[NDB\](.*?)(?=\n\[|\Z)", sct_text, re.S)
     if not m:
@@ -306,6 +319,11 @@ def main() -> None:
     fir = parse_esa_fir_buffer()
 
     fixes = asr_fixes()
+    known = sct_fix_names(sct_text)
+    missing_sct = sorted(n for n in fixes if n not in known)
+    if missing_sct:
+        print(f"WARNING: ASR Fixes not in SCT (skipped): {', '.join(missing_sct)}")
+    fixes = [n for n in fixes if n in known]
     rnp_names = sorted(
         n for n in fixes if RNP_RE.fullmatch(n) or n in RNP_NAMED
     )
@@ -318,7 +336,7 @@ def main() -> None:
         raise SystemExit(f"unclassified Fixes entries: {other}")
     missing_named = sorted(n for n in RNP_NAMED if n not in fixes)
     if missing_named:
-        print(f"WARNING: RNP_NAMED not in ASR Fixes: {', '.join(missing_named)}")
+        print(f"WARNING: RNP_NAMED not in ASR/SCT: {', '.join(missing_named)}")
 
     ndbs = [
         (name, lat, lon, fir.contains(Point(lon, lat)) or fir.touches(Point(lon, lat)))

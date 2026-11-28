@@ -226,7 +226,6 @@ def build_map(
         "AIRPORT:ESSR",
         "FOLDER:MVA/OBST",
         "ASRDATA:MVA,RTC",
-        "ACTIVE:0",
         "FONTSIZE:=:15",
         "// Combined AMA/MVA from TopSky (all MVA lines; AMA line+text same color)",
         "// --- MVA ---",

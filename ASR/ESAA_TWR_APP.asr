@@ -137,7 +137,6 @@ Fixes:BALVI:symbol
 Fixes:BAMAX:symbol
 Fixes:BAMIP:symbol
 Fixes:BANUB:symbol
-Fixes:BASLO:symbol
 Fixes:BATOV:symbol
 Fixes:BEDLA:symbol
 Fixes:BEDOS:symbol
@@ -223,7 +222,6 @@ Fixes:EMLET:symbol
 Fixes:ENOVI:symbol
 Fixes:ENOXI:symbol
 Fixes:EPITA:symbol
-Fixes:EPOXO:symbol
 Fixes:ERLUM:symbol
 Fixes:ERNOV:symbol
 Fixes:ERXEC:symbol
@@ -240,7 +238,6 @@ Fixes:EVLAN:symbol
 Fixes:EVONA:symbol
 Fixes:EXENA:symbol
 Fixes:EXTAR:symbol
-Fixes:FEMPO:symbol
 Fixes:FOXSA:symbol
 Fixes:GADDE:symbol
 Fixes:GAJPA:symbol
@@ -251,7 +248,6 @@ Fixes:GELMA:symbol
 Fixes:GESRI:symbol
 Fixes:GETPA:symbol
 Fixes:GEVRU:symbol
-Fixes:GIBDO:symbol
 Fixes:GIGOD:symbol
 Fixes:GIKAV:symbol
 Fixes:GILEN:symbol
@@ -277,11 +273,6 @@ Fixes:GORPI:symbol
 Fixes:GOSDI:symbol
 Fixes:GOSOT:symbol
 Fixes:GOTAL:symbol
-Fixes:GP401:symbol
-Fixes:GP402:symbol
-Fixes:GP411:symbol
-Fixes:GP412:symbol
-Fixes:GP850:symbol
 Fixes:GP860:symbol
 Fixes:GT630:symbol
 Fixes:GT640:symbol
@@ -327,7 +318,6 @@ Fixes:IVGOR:symbol
 Fixes:IXIBI:symbol
 Fixes:IXOLA:symbol
 Fixes:JANDA:symbol
-Fixes:JOMFA:symbol
 Fixes:KEKOV:symbol
 Fixes:KELAS:symbol
 Fixes:KELIN:symbol
@@ -486,9 +476,6 @@ Fixes:NETAV:symbol
 Fixes:NEWKI:symbol
 Fixes:NEXIL:symbol
 Fixes:NEXOV:symbol
-Fixes:NG551:symbol
-Fixes:NG552:symbol
-Fixes:NG553:symbol
 Fixes:NG561:symbol
 Fixes:NG562:symbol
 Fixes:NG563:symbol
@@ -538,7 +525,6 @@ Fixes:NO853:symbol
 Fixes:NO854:symbol
 Fixes:NOGBO:symbol
 Fixes:NOLGI:symbol
-Fixes:NONKI:symbol
 Fixes:NORVI:symbol
 Fixes:NOSLI:symbol
 Fixes:NOVPO:symbol
@@ -549,7 +535,6 @@ Fixes:NQ530:symbol
 Fixes:NQ700:symbol
 Fixes:NQ703:symbol
 Fixes:NS850:symbol
-Fixes:NU550:symbol
 Fixes:NU554:symbol
 Fixes:NU555:symbol
 Fixes:NU556:symbol
@@ -576,7 +561,6 @@ Fixes:NX852:symbol
 Fixes:NX853:symbol
 Fixes:NX854:symbol
 Fixes:NZ623:symbol
-Fixes:NZ624:symbol
 Fixes:NZ825:symbol
 Fixes:NZ855:symbol
 Fixes:NZ856:symbol
@@ -782,8 +766,6 @@ Fixes:TUVIX:symbol
 Fixes:TUVLU:symbol
 Fixes:ULGOT:symbol
 Fixes:ULRED:symbol
-Fixes:ULTEX:symbol
-Fixes:ULTIS:symbol
 Fixes:UMIXA:symbol
 Fixes:UMLAX:symbol
 Fixes:UMSAK:symbol

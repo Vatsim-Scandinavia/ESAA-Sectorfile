@@ -322,7 +322,6 @@ def build_grp_map(
         "ASRDATA:RTC",
         "COLOR:LINE",
         "STYLE:SOLID:2",
-        "ACTIVE:0",
         "FONTSIZE:=:12",
     ]
     for line in body:
