@@ -20,7 +20,7 @@
 	<eventModeMin time="5" />
 	<RefreshTime seconds="10"/>
 	<Debug mode="false"/>
-	<FlowRestrictions url="" />
+	<customRestricted url="" />
 	<vdgsFileType type="3" />
 	<ftpHost host=""/>
 	<ftpUser user=""/>
@@ -42,4 +42,5 @@
         slot="[ATFCM MSG] SLOT ALLOCATION - {CALLSIGN} ({EOBT} - {TOBT}) CTOT:{CTOT} REGUL:{REGUL}. Please monitor for updates."
 	/>
 	<recalculateOnTobtUpdate mode="true" />
+	<runwayPressure minutes="-1" />
 </CDM>
