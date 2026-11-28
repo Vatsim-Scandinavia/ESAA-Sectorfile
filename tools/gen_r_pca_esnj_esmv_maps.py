@@ -88,7 +88,7 @@ def one_map(
     # GRP map names cannot be awkward; keep area id as-is
     header = [
         f"MAP:{name}:T",
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         f"FOLDER:{folder}",
         f"ASRDATA:{asrdata}",
     ]
@@ -119,7 +119,7 @@ def build_insert(areas: list[dict]) -> str:
     esnj_esmv = f"""
 {BLOCK_START} (GEO in SCT; toggle via folder)
 MAP:ESNJ TMA CTR:T
-AIRPORT:ESAA
+AIRPORT:ESSR
 FOLDER:ESNJ
 ASRDATA:RTC
 COLOR:WHITE
@@ -129,7 +129,7 @@ STYLE:DOT:1
 SCTFILEDATA/MONO:GEO\\ESNJ CTR
 
 MAP:ESMV TMA CTR:T
-AIRPORT:ESAA
+AIRPORT:ESSR
 FOLDER:ESMV
 ASRDATA:RTC
 COLOR:WHITE

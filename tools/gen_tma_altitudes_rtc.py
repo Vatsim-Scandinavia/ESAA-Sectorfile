@@ -93,7 +93,7 @@ def build_map(body: list[str]) -> str:
     rows = [
         "// TMA altitudes from TopSky; feet -> MVA-style (1500 -> 1.5)",
         MAP_NAME,
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         "FOLDER:OTHER",
         "ASRDATA:RTC",
         "COLOR:WHITE",

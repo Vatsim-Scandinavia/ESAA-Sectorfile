@@ -20,5 +20,5 @@ DISABLEZOOMING:0
 DisplayRotation:0.00000
 TAGFAMILY:GRplugin
 WINDOWAREA:52.154562:-6.041406:72.796950:32.735025
-PLUGIN:Ground Radar plugin:TowerMode:ESAA
+PLUGIN:Ground Radar plugin:TowerMode:ESSR
 PLUGIN:TopSky plugin:NoDraw:1

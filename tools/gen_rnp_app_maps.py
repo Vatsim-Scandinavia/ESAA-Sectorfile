@@ -317,7 +317,7 @@ def build_grp_map(
 
     rows = [
         f"MAP:{title}:T",
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         "FOLDER:RNP APP",
         "ASRDATA:RTC",
         "COLOR:LINE",

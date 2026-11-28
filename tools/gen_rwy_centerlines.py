@@ -208,7 +208,7 @@ def map_block(icao: str, rwy: str, lat: float, lon: float, inbound_true: float) 
     tick_nms, long_nms = tick_plan(icao)
     lines = [
         f"MAP:CENTERLINE {icao} {rwy}:AT",
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         "FOLDER:RWY LINES",
         f"ACTIVE:RWY:ARR:{icao}{rwy}:DEP:*",
         "COLOR:LINE",

@@ -256,7 +256,7 @@ def build_named_map(
         rows.append(comment)
         rows.append("")
     rows.append(f"MAP:{title}:T")
-    rows.append("AIRPORT:ESAA")
+    rows.append("AIRPORT:ESSR")
     rows.append("FOLDER:NAV")
     rows.append(f"ASRDATA:{asrdata}")
     rows.append("COLOR:WHITE")
@@ -276,7 +276,7 @@ def build_ndb_maps(ndbs: list[tuple[str, float, float, bool]]) -> tuple[str, str
         "// NDBs from SCT (FIX symbol); hidden on ESSA TWR",
         "",
         "MAP:NDB:T",
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         "FOLDER:NAV",
         "ASRDATA:NDB,RTC",
         "COLOR:WHITE",
@@ -284,7 +284,7 @@ def build_ndb_maps(ndbs: list[tuple[str, float, float, bool]]) -> tuple[str, str
     ]
     lab_rows = [
         "MAP:NDB + L:T",
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         "FOLDER:NAV",
         "ASRDATA:NDB,RTC",
         "COLOR:WHITE",

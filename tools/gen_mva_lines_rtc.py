@@ -223,7 +223,7 @@ def build_map(
 ) -> str:
     rows = [
         MAP_NAME,
-        "AIRPORT:ESAA",
+        "AIRPORT:ESSR",
         "FOLDER:MVA/OBST",
         "ASRDATA:MVA,RTC",
         "ACTIVE:0",

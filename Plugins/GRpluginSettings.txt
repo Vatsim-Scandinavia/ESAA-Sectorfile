@@ -61,6 +61,14 @@ Label=TWR:UNC:1:CALLSIGN,0,0:COMM,0,0,1:ATYP,0,1
 Label=TWR:UNC:2:AFL+VS,0,0,2,0,0:GS,0,1,1,0
 Label=TWR:UNC:3:
 
+// RTC (TowerMode:ESSR) — same mouse-over tag background as ESSA TWR
+[ESSR]
+TowerLabel_Transparency_Bd=255
+TowerLabel_Transparency_Bg=200
+Color_SelectedLabelFill_Twr=130,130,130
+Color_SelectedLabelBorder_Twr=165,163,162
+TowerLabel_UseSelColor=1
+
 [ESCF]
 Airport_Runway_End=19:N058.24.29.979:E015.31.46.816
 Airport_Runway_NotATYP=08:SB32,SB35,SB37,SB39
