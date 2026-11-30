@@ -1,37 +1,28 @@
 """Build GRP MAP:TMA ALTITUDES from TopSky, altitudes as MVA-style (1500 -> 1.5).
 
 FOLDER:OTHER. Idempotent replace of MAP:TMA ALTITUDES:T.
+TA from TopSkyAirspace.txt: at/below TA -> 5.0, above -> FL (65).
 """
 
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 ESAA = Path(__file__).resolve().parents[1]
-MAPS = ESAA / "Plugins" / "GRpluginMaps.txt"
+sys.path.insert(0, str(ESAA / "tools"))
+from alt_format import convert_tma_label, ta_for_icao  # noqa: E402
+
+MAPS = ESAA / "OTHER" / "GRpluginMaps.txt"
 TOPSKY = ESAA / "OTHER" / "TopSkyMaps.txt"
 
 MAP_NAME = "MAP:TMA ALTITUDES:T"
 
 
-def convert_feet_token(tok: str) -> str:
-    tok = tok.strip()
-    if not tok:
-        return tok
-    # FL65 -> 65 (same numeric style as MVA flight levels)
-    m = re.fullmatch(r"FL(\d+)", tok, re.I)
-    if m:
-        return m.group(1)
-    m = re.fullmatch(r"(\d+)", tok)
-    if m:
-        return f"{int(m.group(1)) / 1000:.1f}"
-    return tok
-
-
-def convert_label(lab: str) -> str:
-    """1500 -> 1.5; 4500 / 1500 -> 4.5 / 1.5; FL65 / 1700 -> FL65 / 1.7."""
-    return " / ".join(convert_feet_token(p) for p in lab.split(" / "))
+def convert_label(lab: str, icao: str | None) -> str:
+    """1500 -> 1.5; 4500 / 1500 -> 4.5 / 1.5; FL65 / 1700 -> 65 / 1.7."""
+    return convert_tma_label(lab, ta_for_icao(icao))
 
 
 def pad_coord(tok: str) -> str:
@@ -48,6 +39,7 @@ def parse_topsky_tma_altitudes(text: str) -> list[str]:
     start = next(i for i, l in enumerate(lines) if l.startswith("MAP:TMA ALTITUDES"))
     end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith("MAP:"))
     out: list[str] = []
+    icao: str | None = None
     for l in lines[start + 1 : end]:
         s = l.strip()
         if not s:
@@ -56,13 +48,16 @@ def parse_topsky_tma_altitudes(text: str) -> list[str]:
             continue
         if s.startswith("//"):
             out.append(s)
+            m = re.fullmatch(r"//([A-Z]{4})\b.*", s)
+            if m:
+                icao = m.group(1)
             continue
         if s.startswith("TEXT:"):
             p = s.split(":")
             # TEXT:lat:lon:label...  (label may contain :)
             if len(p) >= 4:
                 lat, lon = pad_coord(p[1]), pad_coord(p[2])
-                lab = convert_label(":".join(p[3:]))
+                lab = convert_label(":".join(p[3:]), icao)
                 out.append(f"TEXT:{lat}:{lon}:{lab}")
     return out
 

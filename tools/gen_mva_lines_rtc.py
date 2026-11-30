@@ -10,10 +10,14 @@ from __future__ import annotations
 
 import math
 import re
+import sys
 from pathlib import Path
 
 ESAA = Path(__file__).resolve().parents[1]
-MAPS = ESAA / "Plugins" / "GRpluginMaps.txt"
+sys.path.insert(0, str(ESAA / "tools"))
+from alt_format import convert_mva_label, parse_dms as alt_parse_dms, ta_for_coord  # noqa: E402
+
+MAPS = ESAA / "OTHER" / "GRpluginMaps.txt"
 TOPSKY = ESAA / "OTHER" / "TopSkyMaps.txt"
 EUROSCOPE = Path.home() / "AppData" / "Roaming" / "EuroScope"
 
@@ -108,18 +112,13 @@ def coincides(
     return tuple(sorted((quantize(a), quantize(b)))) in keys  # type: ignore[arg-type]
 
 
-def convert_label(lab: str) -> str:
-    lab = lab.strip()
-    m = re.fullmatch(r"(\d+)", lab)
-    if m:
-        return f"{int(m.group(1)) / 10:.1f}"
-    m = re.fullmatch(r"([A-Za-z]+)\s+(\d+)", lab)
-    if m:
-        return f"{m.group(1)} {int(m.group(2)) / 10:.1f}"
-    m = re.search(r"(\d+)\s*$", lab)
-    if m:
-        return lab[: m.start()] + f"{int(m.group(1)) / 10:.1f}"
-    return lab
+def convert_label(lab: str, lat_s: str, lon_s: str) -> str:
+    """Format against local TA from TopSkyAirspace (TA_CIRCLE / default 5000)."""
+    try:
+        ta = ta_for_coord(alt_parse_dms(lat_s), alt_parse_dms(lon_s))
+    except ValueError:
+        ta = 5000
+    return convert_mva_label(lab, ta)
 
 
 def _parse_items(
@@ -135,9 +134,11 @@ def _parse_items(
         elif l.startswith("TEXT:"):
             p = l.split(":")
             if len(p) >= 5 and p[1] == "":
-                texts.append((p[2], p[3], convert_label(":".join(p[4:]))))
+                lat, lon, lab = p[2], p[3], ":".join(p[4:])
+                texts.append((lat, lon, convert_label(lab, lat, lon)))
             elif len(p) >= 4:
-                texts.append((p[1], p[2], convert_label(":".join(p[3:]))))
+                lat, lon, lab = p[1], p[2], ":".join(p[3:])
+                texts.append((lat, lon, convert_label(lab, lat, lon)))
     return segs, texts
 
 
