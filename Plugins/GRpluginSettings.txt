@@ -22,23 +22,6 @@ List_Outbound_SID=1
 Window_APP_Extensions=10
 System_SchengenArea=BI,EB,ED,EE,EF,EH,EK,EL,EN,EP,ES,ET,EV,EY,GC,LB,LD,LE,LF,LG,LH,LI,LJ,LK,LM,LO,LP,LR,LS,LZ
 
-Shortcut_Map_Xfr_Key=1,0x50
-Shortcut_Map_Target=1,MAIN WINDOW\APRON
-Shortcut_Map_Xfr_Key=2,0x47
-Shortcut_Map_Target=2,MAIN WINDOW\STAND
-Shortcut_Map_Xfr_Key=3,0x48
-Shortcut_Map_Target=3,MAIN WINDOW\HEAVIES RESTRICTIONS
-Shortcut_Map_Target=3,MAIN WINDOW\WINGSPAN LIMITATIONS
-Shortcut_Map_Xfr_Key=4,0x57
-Shortcut_Map_Target=4,MAIN WINDOW\TAXIWAY LIMITATIONS
-Shortcut_Map_Target=4,MAIN WINDOW\WINGSPAN LIMITATIONS
-Shortcut_Map_Xfr_Key=5,0x46
-Shortcut_Map_Target=5,MAIN WINDOW\PUSHBACK
-Shortcut_Map_Xfr_Key=6,0x4B
-Shortcut_Map_Target=6,MAIN WINDOW\TAXIWAY
-Shortcut_Map_Xfr_Key=7,0x44
-Shortcut_Map_Target=7,MAIN WINDOW\DROP POINTS
-
 // Tower labels: same yellow for ARR, DEP, OTH and UNC. ESSA and ESGG keep separate colours.
 Color_Arrival=255,255,0
 Color_Departure=255,255,0
@@ -75,6 +58,12 @@ Airport_Runway_NotATYP=08:SB32,SB35,SB37,SB39
 Airport_Runway_NotATYP=26:SB32,SB35,SB37,SB39
 
 [ESGG]
+Shortcut_Map_Xfr_Key=2,0x47
+Shortcut_Map_Target=2,MAIN WINDOW\STAND
+Shortcut_Map_Xfr_Key=4,0x57
+Shortcut_Map_Target=4,MAIN WINDOW\WINGSPAN LIMITATIONS
+Shortcut_Map_Xfr_Key=6,0x4B
+Shortcut_Map_Target=6,MAIN WINDOW\TAXIWAY
 Color_Arrival=255,255,64
 Color_Departure=64,255,255
 Color_Unknown=224,224,224
@@ -134,6 +123,20 @@ Airport_Runway_End=16:N062.32.12.149:E017.26.13.980
 Airport_Runway_End=34:N062.31.07.648:E017.27.04.430
 
 [ESSA]
+Shortcut_Map_Xfr_Key=1,0x50
+Shortcut_Map_Target=1,MAIN WINDOW\APRON
+Shortcut_Map_Xfr_Key=2,0x47
+Shortcut_Map_Target=2,MAIN WINDOW\STAND
+Shortcut_Map_Xfr_Key=3,0x48
+Shortcut_Map_Target=3,MAIN WINDOW\HEAVIES RESTRICTIONS
+Shortcut_Map_Xfr_Key=4,0x57
+Shortcut_Map_Target=4,MAIN WINDOW\TAXIWAY LIMITATIONS
+Shortcut_Map_Xfr_Key=5,0x46
+Shortcut_Map_Target=5,MAIN WINDOW\PUSHBACK
+Shortcut_Map_Xfr_Key=6,0x4B
+Shortcut_Map_Target=6,MAIN WINDOW\TAXIWAY
+Shortcut_Map_Xfr_Key=7,0x44
+Shortcut_Map_Target=7,MAIN WINDOW\DROP POINTS
 Color_Arrival=255,255,0
 Color_Departure=64,255,255
 Color_Unknown=224,224,224
