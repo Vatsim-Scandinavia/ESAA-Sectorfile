@@ -9,3 +9,5 @@ Plugins/TopSkyCPDLChoppieCode.txt
 Plugins/logs/
 Plugins/GRpluginMaps.txt
 OTHER/GRpluginMaps.txt
+*.dmp
+Plugins/xpguard-token.txt
